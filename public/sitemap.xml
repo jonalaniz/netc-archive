@@ -2,41 +2,29 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>http://localhost:1313/guides/</loc>
+    <loc>https://archive.stserver.org/guides/</loc>
     <lastmod>2026-12-11T16:30:24-06:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/labs/</loc>
-    <lastmod>2026-12-09T20:17:56-06:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/guides/learner-lab-guide/</loc>
-    <lastmod>2026-12-11T16:30:24-06:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/</loc>
-    <lastmod>2026-12-11T16:30:24-06:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/labs/create-an-elastic-block-store/</loc>
-    <lastmod>2026-12-09T20:17:56-06:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/labs/create-an-rds-database/</loc>
-    <lastmod>2026-12-09T20:17:48-06:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/labs/create-a-nat-gateway/</loc>
-    <lastmod>2026-12-09T20:17:37-06:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/labs/create-an-s3-bucket/</loc>
-    <lastmod>2026-12-09T20:17:28-06:00</lastmod>
-  </url><url>
-    <loc>http://localhost:1313/labs/create-an-ami-from-an-ec2-instance/</loc>
+    <loc>https://archive.stserver.org/labs/</loc>
     <lastmod>2026-12-09T20:17:17-06:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/labs/create-an-ec2-instance/</loc>
+    <loc>https://archive.stserver.org/guides/learner-lab-guide/</loc>
+    <lastmod>2026-12-11T16:30:24-06:00</lastmod>
+  </url><url>
+    <loc>https://archive.stserver.org/</loc>
+    <lastmod>2026-12-11T16:30:24-06:00</lastmod>
+  </url><url>
+    <loc>https://archive.stserver.org/labs/create-an-ami-from-an-ec2-instance/</loc>
+    <lastmod>2026-12-09T20:17:17-06:00</lastmod>
+  </url><url>
+    <loc>https://archive.stserver.org/labs/create-an-ec2-instance/</loc>
     <lastmod>2026-12-09T20:16:58-06:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/labs/create-a-vpc/</loc>
+    <loc>https://archive.stserver.org/labs/create-a-vpc/</loc>
     <lastmod>2026-12-09T15:08:11-06:00</lastmod>
   </url><url>
-    <loc>http://localhost:1313/categories/</loc>
+    <loc>https://archive.stserver.org/categories/</loc>
   </url><url>
-    <loc>http://localhost:1313/tags/</loc>
+    <loc>https://archive.stserver.org/tags/</loc>
   </url>
 </urlset>
