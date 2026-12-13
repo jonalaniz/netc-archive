@@ -10,9 +10,16 @@
 		
 		
 		
-			<lastBuildDate>Wed, 09 Dec 2026 20:17:17 -0600</lastBuildDate>
+			<lastBuildDate>Wed, 09 Dec 2026 20:17:28 -0600</lastBuildDate>
 		
 			<atom:link href="https://archive.stserver.org/labs/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Create an S3 Bucket</title>
+				<link>https://archive.stserver.org/labs/create-an-s3-bucket/</link>
+				<pubDate>Wed, 09 Dec 2026 20:17:28 -0600</pubDate>
+				<guid>https://archive.stserver.org/labs/create-an-s3-bucket/</guid>
+				<description>&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#lab-overview&#34;&gt;Lab Overview&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#step-by-step-instructions&#34;&gt;Step-by-step Instructions&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#navigate-to-the-s3-dashboard&#34;&gt;Navigate to the S3 Dashboard&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#configure-the-s3-bucket&#34;&gt;Configure the S3 Bucket&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#upload-the-html-document&#34;&gt;Upload the HTML document&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#test-your-website&#34;&gt;Test your website&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#lab-teardown&#34;&gt;Lab Teardown&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;lab-overview&#34;&gt;Lab Overview&lt;/h2&gt;&#xA;&lt;p&gt;In this Lab, you will create an Amazon Simple Storage Service (Amazon S3) bucket to host a static website.&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;A &lt;strong&gt;static website&lt;/strong&gt; is fixed and displays the same content for each user. In contrast, a &lt;strong&gt;dynamic website&lt;/strong&gt; uses a server-side framework to provide user interaction and display dynamic content.&lt;/em&gt;&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Create an AMI From an EC2 Instance</title>
 				<link>https://archive.stserver.org/labs/create-an-ami-from-an-ec2-instance/</link>

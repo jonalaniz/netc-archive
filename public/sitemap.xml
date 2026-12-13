@@ -6,13 +6,16 @@
     <lastmod>2026-12-11T16:30:24-06:00</lastmod>
   </url><url>
     <loc>https://archive.stserver.org/labs/</loc>
-    <lastmod>2026-12-09T20:17:17-06:00</lastmod>
+    <lastmod>2026-12-09T20:17:28-06:00</lastmod>
   </url><url>
     <loc>https://archive.stserver.org/guides/learner-lab-guide/</loc>
     <lastmod>2026-12-11T16:30:24-06:00</lastmod>
   </url><url>
     <loc>https://archive.stserver.org/</loc>
     <lastmod>2026-12-11T16:30:24-06:00</lastmod>
+  </url><url>
+    <loc>https://archive.stserver.org/labs/create-an-s3-bucket/</loc>
+    <lastmod>2026-12-09T20:17:28-06:00</lastmod>
   </url><url>
     <loc>https://archive.stserver.org/labs/create-an-ami-from-an-ec2-instance/</loc>
     <lastmod>2026-12-09T20:17:17-06:00</lastmod>

@@ -1,18 +1,17 @@
 {
    "date": "2026-12-09T20:17:28-06:00",
-   "draft": true,
+   "draft": false,
    "title": "Create an S3 Bucket"
 }
 ## Contents
 
 - [Lab Overview](#lab-overview)
 - [Step-by-step Instructions](#step-by-step-instructions)
-  - [Access the AWS Management Console](#access-the-aws-management-console)
-  - [Task 1. Create an S3 bucket](#task-1-create-an-s3-bucket)
-  - [Task 2. Add a bucket policy to make the content publicly available](#task-2-add-a-bucket-policy-to-make-the-content-publicly-available)
-  - [Task 3. Upload an HTML document](#task-3-upload-an-html-document)
-  - [Task 4. Test your website](#task-4-test-your-website)
-- [Lab Complete](#lab-complete)
+  - [Navigate to the S3 Dashboard](#navigate-to-the-s3-dashboard)
+  - [Configure the S3 Bucket](#configure-the-s3-bucket)
+  - [Upload the HTML document](#upload-the-html-document)
+  - [Test your website](#test-your-website)
+- [Lab Teardown](#lab-teardown)
 
 ## Lab Overview
 
@@ -37,12 +36,16 @@ Log in to your AWS Academy Learner Lab Canvas page and launch your AWS instance 
 
 #### General configuration
 
-1. Ensure **General Purpose** is selected.
-2. For **Bucket namespace**, select **Account Regional namespace (recommended).
+1. For **Region**, choose the AWS Region where you want the bucket to reside.
+
+*Note: Learner Lab regions will be limited to **us-east-1**.*
+
+2. Ensure **General Purpose** is selected.
+3. For **Bucket namespace**, select **Account Regional namespace (recommended)**.
 
 *Note: Selecting **Global Namespace** will require your Bucket name to be unique across all global buckets in AWS. Selecting Account Regional namespace ensures that names need only be unique across your account.*
 
-3. For **Bucket name**, enter a Domain Name System (DNS)-compliant name for your new bucket.
+4. For **Bucket name**, enter a Domain Name System (DNS)-compliant name for your new bucket.
 
 - The name must be between 3 and 63 characters.
 - The name must be unique.
@@ -51,10 +54,6 @@ Log in to your AWS Academy Learner Lab Canvas page and launch your AWS instance 
 - The name must be between 3 and 63 characters long.
 
 *Note: A bucket name cannot be changed after it is created. Choose a name that is appropriate to the data that will be stored on it as the name is visible in the URL that points to the objects within it.*
-
-4. For **Region**, choose the AWS Region where you want the bucket to reside.
-
-*Note: Learner Lab regions will be limited to **us-east-1**.*
 
 5. Uncheck the **Block all public access** box because you want to be able to test if the website is working.
 
@@ -96,41 +95,40 @@ Log in to your AWS Academy Learner Lab Canvas page and launch your AWS instance 
 
 In this task, you upload an HTML document to your new bucket.
 
-16. Open the context menu (right-click) for the following link, and then choose **Save link as**: [index.html](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/CUR-TF-100-ACCAIC-1-91563/02-lab-4.2-S3/s3/index.html)
-17. Save the index.html file to your local computer.
-18. In the console, choose the **Objects** tab.
-19. Upload the index.html file to your bucket.
-    - Choose **Upload**.
-    - Drag and drop the index.html file onto the upload page.
-    - As an alternative, choose **Add files**, navigate to the file, and choose **Open**.
-20. Expand the **Properties** section.
+1. Right-click the following link, and then choose **Save link as...**: [index.html](https://aws-tc-largeobjects.s3.us-west-2.amazonaws.com/CUR-TF-100-ACCAIC-1-91563/02-lab-4.2-S3/s3/index.html)
+2. Save the file to your computer.
+3. Back in the bucket details page, select the **Objects** tab.
+4. Click the **Upload** button to navigate to the upload page.
+5. To upload the file, do the following:
+    - Click **Add files**.
+    - Select the **index.html** file you downloaded previously.
+    - You can also drag the file to the drop box on the top of the page to upload.
+6. Scroll down and expand the **Properties** section.
+7. Select **Specify a storage class**.
+8. For **Select a storage class**, select **Standard**.
+9. Scroll to the bottom of the page and click **Upload**.
+10. Click **Close** to return to the bucket detail page.
 
-This section lists the storage classes that are available in Amazon S3. You will learn more about storage classes later, but take a minute to review them now.
+*Note: The index.html file should now appear in the **Objects** list.*
 
-Ensure that the **Standard** storage class is selected.
+### Test your website
 
-21. At the bottom of the page, choose **Upload**.
-22. Choose **Close**.
-
-The index.html file appears in the **Objects** list.
-
-### Task 4. Test your website
-
-26. Select the **Properties** tab, and scroll down to the **Static website hosting** section.
-27. Choose **Edit**.
-28. Select **Enable**.
-29. In the **Index document** text box, enter `index.html`
-30. Select **Save changes**.
-31. Scroll down to the **Static website hosting** section again, and copy the **Bucket website endpoint** URL to your clipboard.
-32. Open a new tab in your web browser, paste the URL you just copied, and press **Enter**.
+1. Select the **Properties** tab.
+1. Scroll down to the **Static web hosting** section at the bottom of the page.
+2. Click **Edit** to open the **Edit static wesbite hosting** configuration page..
+3. Select **Enable**.
+4. Ensure **Host a static website** is selected.
+4. In the **Index document** text box, enter `index.html`
+5. Click **Save changes**.
+6. Scroll down to the **Static website hosting** section again, and click the **Bucket website endpoint** link.
 
 The **Hello World** webpage should display. You have successfully hosted a static website using an S3 bucket!
 
-## Lab Complete
+## Lab Teardown
 
-Congratulations! You have completed the lab.
+Congratulations! You have completed the lab. Please stop your instance as shown in the [Learner Lab Guide](/posts/learner-lab-guide/).
 
-33. Log out of the AWS Management Console.
+1. Log out of the AWS Management Console.
     - In the upper-right corner of the page, choose your user name. Your user name begins with **voclabs/user**.
-    - Choose **Sign Out**.
-34. Choose **End Lab** at the top of this page, and then select **Yes** to confirm that you want to end the lab.
+    - Choose **Sign out**.
+2. Choose **End Lab** at the top of this page, and then select **Yes** to confirm that you want to end the lab.
