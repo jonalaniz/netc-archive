@@ -1,0 +1,5 @@
+baseURL = 'https://archive.stserver.org/'
+locale = 'en-us'
+title = 'NETC-3301 Archive'
+theme = 'paper'
+sectionPagesMenu = 'main'

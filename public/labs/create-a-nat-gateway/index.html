@@ -1,0 +1,284 @@
+<!doctype html>
+
+
+
+
+
+
+
+<html
+  class="not-ready lg:text-base"
+  style="--bg:#faf8f1"
+  lang="en-us"
+  dir="ltr"
+><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Create a NAT Gateway - NETC-3301 Archive</title>
+
+  
+  <meta name="theme-color" />
+
+  <meta name="description" content="Contents
+
+Lab Overview
+Step-by-step Instructions
+
+Lab Steps
+
+
+Lab Complete
+
+Lab Overview
+[Figure: AWS VPC architecture diagram showing VPC 172.16.0.0/16, Availability Zone A, Public Subnet 1 (172.16.1.0/24) with Amazon EC2, Private Subnet 1 (172.16.2.0/24), Internet Gateway, NAT gateway, and DNS Resolution — see original PDF]
+Step-by-step Instructions
+You’ll need to download PUTTY and Pageant to complete this lab. Once downloaded, create shortcuts on your taskbar or desktop. Go to:
+https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+
+putty.exe (the SSH and Telnet client itself)
+
+64-bit x86: putty.exe (signature)
+
+
+pageant.exe (an SSH authentication agent for PuTTY, PSCP, PSFTP, and Plink)
+
+64-bit x86: pageant.exe (signature)
+
+
+
+Here’s what the Putty and Pageant Icons look like on the taskbar" />
+  <meta name="author" content="NETC-3301 Archive" /><link
+    rel="preload stylesheet"
+    as="style"
+    href="/main.min.0d4b67b40dc4bc1881be7f1baa2f8a4c119701f7943e390e1a8963084b2b742b.css"
+    integrity="sha256-DUtntA3EvBiBvn8bqi&#43;KTBGXAfeUPjkOGoljCEsrdCs="
+    crossorigin="anonymous"
+  />
+
+  
+  <link rel="preload" as="image" href="http://localhost:1313/theme.png" />
+
+  
+
+  
+
+  <script
+    defer
+    src="http://localhost:1313/highlight.min.js"
+    onload="hljs.initHighlightingOnLoad()"
+  ></script>
+
+  
+  <link
+    rel="icon"
+    href="http://localhost:1313/favicon.ico"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="http://localhost:1313/apple-touch-icon.png"
+  />
+
+  <meta name="generator" content="Hugo 0.170.0">
+</head>
+<body
+    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
+  ><header
+  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
+>
+  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
+    <a
+      class="-translate-y-[1px] text-2xl font-medium"
+      href="http://localhost:1313/"
+      >NETC-3301 Archive</a
+    >
+    <div
+      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
+      role="button"
+      aria-label="Dark"
+    ></div>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  <script>
+    
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const lightBg = '#faf8f1'.replace(/"/g, '');
+    const setDark = (isDark) => {
+      metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      localStorage.setItem('dark', isDark);
+    };
+
+    
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    
+    const btnDark = document.querySelector('.btn-dark');
+    btnDark.addEventListener('click', () => {
+      setDark(localStorage.getItem('dark') !== 'true');
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
+  ><nav
+      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
+    ><a
+        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
+        href="/guides/"
+        >Guides</a
+      ><a
+        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
+        href="/labs/"
+        >Course Labs</a
+      ></nav>
+  </div>
+</header>
+<main
+      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
+    ><article>
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">Create a NAT Gateway</h1><div class="text-xs antialiased opacity-60"><time>Dec 9, 2026</time></div></header>
+
+  <section><h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#lab-overview">Lab Overview</a></li>
+<li><a href="#step-by-step-instructions">Step-by-step Instructions</a>
+<ul>
+<li><a href="#lab-steps">Lab Steps</a></li>
+</ul>
+</li>
+<li><a href="#lab-complete">Lab Complete</a></li>
+</ul>
+<h2 id="lab-overview">Lab Overview</h2>
+<p><em>[Figure: AWS VPC architecture diagram showing VPC 172.16.0.0/16, Availability Zone A, Public Subnet 1 (172.16.1.0/24) with Amazon EC2, Private Subnet 1 (172.16.2.0/24), Internet Gateway, NAT gateway, and DNS Resolution — see original PDF]</em></p>
+<h2 id="step-by-step-instructions">Step-by-step Instructions</h2>
+<p>You’ll need to download PUTTY and Pageant to complete this lab. Once downloaded, create shortcuts on your taskbar or desktop. Go to:</p>
+<p><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html</a></p>
+<ul>
+<li><strong>putty.exe (the SSH and Telnet client itself)</strong>
+<ul>
+<li>64-bit x86: <code>putty.exe</code> (signature)</li>
+</ul>
+</li>
+<li><strong>pageant.exe (an SSH authentication agent for PuTTY, PSCP, PSFTP, and Plink)</strong>
+<ul>
+<li>64-bit x86: <code>pageant.exe</code> (signature)</li>
+</ul>
+</li>
+</ul>
+<p>Here’s what the Putty and Pageant Icons look like on the taskbar</p>
+<p><em>[Image: PuTTY and Pageant taskbar icons — see original PDF]</em></p>
+<h3 id="lab-steps">Lab Steps</h3>
+<ol>
+<li>
+<p>Create VPC (<em>firstname-VPC</em>) 172.16.0.0/16</p>
+</li>
+<li>
+<p>Create Public Subnet (<em>Public</em>) 172.16.1.0/24</p>
+</li>
+<li>
+<p>Create IGW (<em>firstname-IGW</em>) (remember to attach to VPC)</p>
+</li>
+<li>
+<p>Create Public Route Table (<em>PublicRT</em>) (Add subnet association for 172.16.1.0 and add route to 0.0.0.0/0 using the <em>firstname-IGW</em>)</p>
+</li>
+<li>
+<p>Create Security Group (<em>firstname-SG</em>) NOTE: We’re going to use this SG for both EC2s in public and private subnets. (The security group will allow all (0.0.0.0/0) outbound and inbound access.)</p>
+</li>
+<li>
+<p>Create EC2 in Public Subnet (<em>linux1</em>) (create a key pair with your name) (Make sure EC2 is in your VPC, and the public subnet 172.16.1.0/24)</p>
+</li>
+<li>
+<p>Access EC2 from Putty via its public IP. Copy the public IP, go to PUTTY, paste in public IP, and attach key name (downloaded in your downloads folder).</p>
+</li>
+<li>
+<p>Test connectivity to the Internet through the Internet Gateway to Google.com. (wget and ping commands). For example: <code>wget www.google.com</code> (copy the IP) and then <code>ping ipaddress</code> (you can do a CTRL+C to cancel the echo requests) (When done exit PUTTY by keying in “exit”) <strong>Create a Screenshot showing successful echo-reply from Google or Facebook webserver.</strong></p>
+</li>
+<li>
+<p>Create Private Subnet (<em>Private</em>) 172.16.2.0/24</p>
+</li>
+<li>
+<p>Create NAT Gateway in Public Subnet (<em>firstname-NAT</em>) (wait till available). Assign EIP to the NAT gateway.</p>
+</li>
+<li>
+<p>Create Private Route Table (<em>PrivateRT</em>) (Add subnet association for 172.16.2.0 and add route to 0.0.0.0/0 using the <em>firstname-NAT</em>)</p>
+</li>
+<li>
+<p>Create EC2 in Private Subnet (<em>linux2</em>) (use existing keypair with your name) (Make sure EC2 is in your VPC, and the private subnet 172.16.2.0/24)</p>
+</li>
+<li>
+<p>After Instance Checks passed, copy the private IP of linux2 and paste it to a notepad or word doc</p>
+<p>(i.e.172.16.2.86)</p>
+</li>
+<li>
+<p>Go to public instance and copy the public key and PUTTY in again, this time use Pageant (add the key) then go to PUTTY and copy public IP, attach key, with forwarding enabled in PUTTY</p>
+</li>
+<li>
+<p>Once logged into linux1 (public), we will need to SSH into linux2 (private). Here’s the command: <code>ssh -l ec2-user privateIPaddress</code> (Repeat step 8 to test internet connectivity through the NAT Gateway). <strong>Create a screenshot showing successful echo-reply from the Google or Facebook webserver.</strong></p>
+</li>
+</ol>
+<h2 id="lab-complete">Lab Complete</h2>
+<p><em>Delete the NAT Gateway and then Release the Elastic IP (EIP) address, end the lab and click RESET to wipe everything clean</em></p>
+</section>
+
+  <nav
+    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+  ><a class="ltr:pr-3 rtl:pl-3" href="http://localhost:1313/labs/create-an-rds-database/"
+      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>Create an RDS Database</span></a
+    ><a
+      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
+      href="http://localhost:1313/labs/create-an-s3-bucket/"
+      ><span>Create an S3 Bucket</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
+    ></nav></article></main><footer
+  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
+>
+  <div class="mr-auto">&copy;2026
+    <a class="link" href="http://localhost:1313/">NETC-3301 Archive</a></div>
+  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
+    >powered by hugo️️</a
+  >️
+  <a
+    class="link"
+    href="https://github.com/nanxiaobei/hugo-paper"
+    rel="noopener"
+    target="_blank"
+    >hugo-paper</a
+  >
+</footer>
+</body>
+</html>

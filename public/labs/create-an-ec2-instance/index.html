@@ -1,0 +1,396 @@
+<!doctype html>
+
+
+
+
+
+
+
+<html
+  class="not-ready lg:text-base"
+  style="--bg:#faf8f1"
+  lang="en-us"
+  dir="ltr"
+><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Create an EC2 Instance - NETC-3301 Archive</title>
+
+  
+  <meta name="theme-color" />
+
+  <meta name="description" content="Contents
+
+Lab Overview
+Step-by-step Instructions
+
+Navigate to the EC2 Dashboard
+Configure the EC2 instance
+
+Name and tags
+Application and OS Images (Amazon Machine Image)
+Instance type
+Key pair (login)
+Network settings
+Configure storage
+Advanced details
+Review the instance and launch
+
+
+Access your EC2 instance
+
+Find your Public IP
+Update the Security Group
+Test the rule
+
+
+
+
+Lab Teardown
+
+Lab Overview
+In this lab, you will launch an Amazon Elastic Compute Cloud (Amazon EC2) instance that hosts a simple &ldquo;Hello World!&rdquo; website and configure a security group to allow public HTTP traffic." />
+  <meta name="author" content="NETC-3301 Archive" /><link
+    rel="preload stylesheet"
+    as="style"
+    href="/main.min.0d4b67b40dc4bc1881be7f1baa2f8a4c119701f7943e390e1a8963084b2b742b.css"
+    integrity="sha256-DUtntA3EvBiBvn8bqi&#43;KTBGXAfeUPjkOGoljCEsrdCs="
+    crossorigin="anonymous"
+  />
+
+  
+  <link rel="preload" as="image" href="http://localhost:1313/theme.png" />
+
+  
+
+  
+
+  <script
+    defer
+    src="http://localhost:1313/highlight.min.js"
+    onload="hljs.initHighlightingOnLoad()"
+  ></script>
+
+  
+  <link
+    rel="icon"
+    href="http://localhost:1313/favicon.ico"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="http://localhost:1313/apple-touch-icon.png"
+  />
+
+  <meta name="generator" content="Hugo 0.170.0">
+</head>
+<body
+    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
+  ><header
+  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
+>
+  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
+    <a
+      class="-translate-y-[1px] text-2xl font-medium"
+      href="http://localhost:1313/"
+      >NETC-3301 Archive</a
+    >
+    <div
+      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
+      role="button"
+      aria-label="Dark"
+    ></div>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  <script>
+    
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const lightBg = '#faf8f1'.replace(/"/g, '');
+    const setDark = (isDark) => {
+      metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      localStorage.setItem('dark', isDark);
+    };
+
+    
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    
+    const btnDark = document.querySelector('.btn-dark');
+    btnDark.addEventListener('click', () => {
+      setDark(localStorage.getItem('dark') !== 'true');
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
+  ><nav
+      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
+    ><a
+        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
+        href="/guides/"
+        >Guides</a
+      ><a
+        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
+        href="/labs/"
+        >Course Labs</a
+      ></nav>
+  </div>
+</header>
+<main
+      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
+    ><article>
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">Create an EC2 Instance</h1><div class="text-xs antialiased opacity-60"><time>Dec 9, 2026</time></div></header>
+
+  <section><h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#lab-overview">Lab Overview</a></li>
+<li><a href="#step-by-step-instructions">Step-by-step Instructions</a>
+<ul>
+<li><a href="#navigate-to-the-ec2-dashboard">Navigate to the EC2 Dashboard</a></li>
+<li><a href="#configure-the-ec2-instance">Configure the EC2 instance</a>
+<ul>
+<li><a href="#name-and-tags">Name and tags</a></li>
+<li><a href="#application-and-os-images-amazon-machine-image">Application and OS Images (Amazon Machine Image)</a></li>
+<li><a href="#instance-type">Instance type</a></li>
+<li><a href="#key-pair-login">Key pair (login)</a></li>
+<li><a href="#network-settings">Network settings</a></li>
+<li><a href="#configure-storage">Configure storage</a></li>
+<li><a href="#advanced-details">Advanced details</a></li>
+<li><a href="#review-the-instance-and-launch">Review the instance and launch</a></li>
+</ul>
+</li>
+<li><a href="#access-your-ec2-instance">Access your EC2 instance</a>
+<ul>
+<li><a href="#find-your-public-ip">Find your Public IP</a></li>
+<li><a href="#update-the-security-group">Update the Security Group</a></li>
+<li><a href="#test-the-rule">Test the rule</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#lab-teardown">Lab Teardown</a></li>
+</ul>
+<h2 id="lab-overview">Lab Overview</h2>
+<p>In this lab, you will launch an Amazon Elastic Compute Cloud (Amazon EC2) instance that hosts a simple &ldquo;Hello World!&rdquo; website and configure a security group to allow public HTTP traffic.</p>
+<h2 id="step-by-step-instructions">Step-by-step Instructions</h2>
+<p>Log in to your AWS Academy Learner Lab Canvas page and launch your AWS instance (see the <a href="/posts/learner-lab-guide/">Learner Lab Guide</a> if you need help).</p>
+<h3 id="navigate-to-the-ec2-dashboard">Navigate to the EC2 Dashboard</h3>
+<ol>
+<li>From the AWS Console, navigate to the EC2 dashboard by clicking the the <strong>Services</strong> button on the top left &gt; <strong>Compute</strong> &gt; <strong>EC2</strong>.</li>
+<li>On the EC2 dashboard, click <strong>Launch instance</strong> to open the setup page.</li>
+</ol>
+<p><em>Tip: You can also search for <em><strong>EC2</strong></em> in the top search bar.</em></p>
+<h3 id="configure-the-ec2-instance">Configure the EC2 instance</h3>
+<p><em>Configure your new EC2 instance using the following settings:</em></p>
+<h4 id="name-and-tags">Name and tags</h4>
+<ol>
+<li>For <strong>Name</strong>, enter <code>Web Server 1</code></li>
+<li>(Optional) Add an additional Tag to your instance.</li>
+</ol>
+<p><em>Note: Tags are strings that you can attach to a resource for organization purposes, each tag consisting of a key-value pair. Name is tag with a <strong>key</strong> of <code>Name</code> and a <strong>value</strong> of <code>Web Server 1</code>.</em></p>
+<h4 id="application-and-os-images-amazon-machine-image">Application and OS Images (Amazon Machine Image)</h4>
+<ol>
+<li>Ensure <strong>Quick Start</strong> and <strong>Amazon Linux</strong> are selected.</li>
+<li>Under <strong>Amazon Machine Image (AMI)</strong>, ensure you are using a <strong>Free tier eligible</strong> image.</li>
+</ol>
+<p><em>Note: The type of AMI you choose determines the Operating System (OS) that will run on the EC2 instance.</em></p>
+<h4 id="instance-type">Instance type</h4>
+<ol>
+<li>Under <strong>Instance Type</strong>, ensure that a <strong>Free tier eligible</strong> instance is selected.</li>
+</ol>
+<p><em>Note: The Instance Type defines the hardware resources assigned to the instance. Resources are detailed unerneath the Instance Type name.</em></p>
+<h4 id="key-pair-login">Key pair (login)</h4>
+<ul>
+<li>If creating your first instance, click <strong>Create new key pair</strong>.
+<ol>
+<li>Name your key pair.</li>
+<li>Ensure RSA is selected.</li>
+<li>Select a key format:
+<ul>
+<li><code>.pem</code> for OpenSSH compatibility (can be used on macOS, Linux, and Windows).</li>
+<li><code>.ppk</code> for PuTTY compatibility.</li>
+</ul>
+</li>
+<li>Click <strong>Create key pair</strong></li>
+<li>Your new private key will download.</li>
+</ol>
+</li>
+<li>If you have an existing key, select the key from the <strong>Key pair name</strong> drop-down.</li>
+</ul>
+<p><em>Note: The key pair you select allows you to connect to this instance via SSH after it launches. Although you will not need to do that in this lab, you are still required to select an existing key pair, or create a new one when launching an instance.</em></p>
+<h4 id="network-settings">Network settings</h4>
+<ol>
+<li>Next to Network settings, select <strong>Edit</strong>.</li>
+<li>Keep the default settings for <strong>VPC - required</strong>, <strong>Subnet</strong>, <strong>Availability Zone</strong>, and <strong>Auto-assign public IP</strong>.</li>
+</ol>
+<p><em>Note: The Network indicates the virtual private cloud (VPC) you want to launch the instance into. You can have multiple networks—for example, one for <strong>development</strong>, a second for <strong>testing</strong>, and a third for <strong>production</strong>.</em></p>
+<ol start="3">
+<li>Configure a new security group:
+<ul>
+<li>Ensure <strong>Create a new security group</strong> is selected.</li>
+<li><strong>Security group name:</strong> Clear the text and enter <code>Web Server</code></li>
+<li><strong>Description:</strong> Clear the text and enter <code>Security group for my web server</code></li>
+<li>Choose <strong>Remove</strong> to remove the default SSH inbound rule.</li>
+</ul>
+</li>
+</ol>
+<p><em>Note: A <strong>security group</strong> acts as a virtual firewall that controls traffic for one or more instances. When you launch an instance, you associate one or more security groups with it and add rules to allow traffic to or from its associated instances. You can modify these rules at any time, and the changes are automatically applied to all associated instances.</em></p>
+<h4 id="configure-storage">Configure storage</h4>
+<ol>
+<li>Leave as default.</li>
+</ol>
+<p><em>Note: The instance will launch using a default Elastic Block Store (EBS) disk volume. This acts as the root volume (also known as a <strong>boot volume</strong>), which hosts the Amazon Linux 2023 guest operating system specified earlier.</em></p>
+<h4 id="advanced-details">Advanced details</h4>
+<p><em>A script will be configured to run on the instance as it launches.</em></p>
+<ol>
+<li>Click the arrow to expand the <strong>Advanced details</strong> panel.</li>
+<li>Scroll to the seciton titled <strong>User data - optional</strong>.</li>
+<li>In the text box, copy and paste the following code:</li>
+</ol>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e">#!/bin/bash
+</span></span></span><span style="display:flex;"><span>yum update -y
+</span></span><span style="display:flex;"><span>yum -y install httpd
+</span></span><span style="display:flex;"><span>systemctl enable httpd
+</span></span><span style="display:flex;"><span>systemctl start httpd
+</span></span><span style="display:flex;"><span>echo <span style="color:#e6db74">&#39;&lt;html&gt;&lt;h1&gt;Hello World!&lt;/h1&gt;&lt;/html&gt;&#39;</span> &gt; /var/www/html/index.html
+</span></span></code></pre></div><p><em>Note: This bash script will run automatically with root user permissions when the instance boots for the first time. This script does the following:</em></p>
+<ol>
+<li>Updates the server</li>
+<li>Installs an Apache web server (httpd)</li>
+<li>Configures the web server to automatically start on boot</li>
+<li>Activates the web server</li>
+<li>Creates a simple webpage</li>
+</ol>
+<h4 id="review-the-instance-and-launch">Review the instance and launch</h4>
+<ol>
+<li>Review the <strong>Summary</strong> section to ensure the correct instance settings.</li>
+<li>When you are ready, click <strong>Launch instance</strong> to create the new EC2 instance.</li>
+<li>Once the launch has completed, you should see a Success message.</li>
+<li>Click the <strong>View all instances</strong> button on the bottom right of the page to view the instance in the <strong>Instances</strong> dashboard.</li>
+</ol>
+<p><em>Note: The new instance will first appear in a Pending state, which means it is being launched. The state will then change to Running, indicating that the instance has started booting. This process may take a few minutes.</em></p>
+<ol start="5">
+<li>Select the <strong>Web Server 1</strong> instance and review the information in the <strong>Details</strong> tab that displays in the lower pane.
+<ul>
+<li>Find and notate the IPv4 addressed labeled <strong>Public IPv4 address</strong>.</li>
+</ul>
+</li>
+<li>Before continuing, ensure the following statuses are as followed:
+<ul>
+<li><strong>Instance state:</strong> <em>Running</em></li>
+<li><strong>Status check:</strong> <em>3/3 checks passed</em></li>
+</ul>
+</li>
+</ol>
+<p><em>Note: This process may take a few minutes. Click the refresh icon underneath the <em>Instances</em> header to see the latest status of the instance more quickly.</em></p>
+<h3 id="access-your-ec2-instance">Access your EC2 instance</h3>
+<p><em>When you launched your EC2 instance, a script was provided that installed a web server and created a simple webpage. You will now access the content from that web server.</em></p>
+<h4 id="find-your-public-ip">Find your Public IP</h4>
+<ol>
+<li>From within the <em>Instances</em> dashboard, ensure your new EC2 instance is selected.</li>
+<li>Ensure the <strong>Details</strong> tab is selected.</li>
+<li>Within the <strong>Instance Summary</strong> section, copy the <strong>Public IPv4 address</strong> value to your clipboard.</li>
+</ol>
+<p><em>Note: A <strong>public</strong> address is an address that can be reached from the internet. Each instance that receives a public IP address is also given an external DNS hostname. This can be found in the section labeled <strong>Public DNS</strong>. AWS resolves this hostname to the <strong>public</strong> IP address of the instance when communication originates from outside its VPC. When communication originates from inside the VPC, the hostname is resolved to the <strong>private</strong> IPv4 address.</em></p>
+<ol start="4">
+<li>Open a new tab in your web browser, paste the public IP address you just copied, and press <strong>Enter</strong>.</li>
+</ol>
+<p><em>Note: The webpage will not load. The security group must now be updated to allow access to the page.</em></p>
+<h4 id="update-the-security-group">Update the Security Group</h4>
+<p><em>The security group does not wllow allow inbound traffic on port 80, which is used for HTTP web requests. In this task, you will add the required rule to the security group.</em></p>
+<ol>
+<li>Return to the <strong>AWS</strong> browser tab.</li>
+<li>In the left sidebar, navigate to the section titled <strong>Network &amp; Security</strong>, click <strong>Security Groups</strong>.</li>
+<li>Select the <strong>Web Server</strong> security group, which was created during the EC2 setup process.</li>
+<li>In the lower pane, select the <strong>Inbound rules</strong> tab.</li>
+<li>Click <strong>Edit inbound rules</strong> &gt; <strong>Add rule</strong>.</li>
+<li>Configure the rule with the following:
+<ul>
+<li><strong>Type:</strong> HTTP</li>
+<li><strong>Source:</strong> Anywhere-IPv4</li>
+<li>Choose <strong>Save rules</strong></li>
+</ul>
+</li>
+</ol>
+<p>The new inbound HTTP rule creates an entry for IPv4 IP (<code>0.0.0.0/0</code>) and IPv6 IP addresses (<code>::/0</code>).</p>
+<h4 id="test-the-rule">Test the rule</h4>
+<ol>
+<li>Return to the tab that you used to try to connect to the web server.</li>
+<li>Refresh the page.</li>
+</ol>
+<p>The page should display the message <em>Hello World!</em></p>
+<h2 id="lab-teardown">Lab Teardown</h2>
+<p>Congratulations! You have completed the lab. Please stop your instance as shown in the <a href="/posts/learner-lab-guide/">Learner Lab Guide</a>.</p>
+<ol>
+<li>Log out of the AWS Management Console.
+<ul>
+<li>In the upper-right corner of the page, choose your user name. Your user name begins with <strong>voclabs/user</strong>.</li>
+<li>Choose <strong>Sign out</strong>.</li>
+</ul>
+</li>
+<li>Choose <strong>End Lab</strong> at the top of this page, and then select <strong>Yes</strong> to confirm that you want to end the lab.</li>
+</ol>
+</section>
+
+  <nav
+    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+  ><a class="ltr:pr-3 rtl:pl-3" href="http://localhost:1313/labs/create-an-ami-from-an-ec2-instance/"
+      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>Create an AMI From an EC2 Instance</span></a
+    ><a
+      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
+      href="http://localhost:1313/labs/create-a-vpc/"
+      ><span>Create a VPC</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
+    ></nav></article></main><footer
+  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
+>
+  <div class="mr-auto">&copy;2026
+    <a class="link" href="http://localhost:1313/">NETC-3301 Archive</a></div>
+  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
+    >powered by hugo️️</a
+  >️
+  <a
+    class="link"
+    href="https://github.com/nanxiaobei/hugo-paper"
+    rel="noopener"
+    target="_blank"
+    >hugo-paper</a
+  >
+</footer>
+</body>
+</html>
