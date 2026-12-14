@@ -33,7 +33,7 @@ OpenSSH works similarly across operating systems. The primary difference is whic
     - Search for **Terminal** and press Enter.
     
 - Linux 
-    - Open your preferred temrinal application. Depending on your distribution and desktop environment, this may be GNOME Terminal, Konsole, or antoehr terminal emulator.
+    - Open your preferred terminal application. Depending on your distribution and desktop environment, this may be GNOME Terminal, Konsole, or another terminal emulator.
     
 #### Use SSH
 

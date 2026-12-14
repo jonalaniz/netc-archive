@@ -1,7 +1,7 @@
 +++
 date = '2026-12-11T16:30:24-06:00'
 draft = false
-title = 'Learner Lab Guide'
+title = 'Learner Lab Overview'
 +++
 
 ## Contents

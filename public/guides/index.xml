@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Guides on NETC-3301 Archive</title>
-		<link>http://localhost:1313/guides/</link>
+		<link>https://archive.stserver.org/guides/</link>
 		<description>Recent content in Guides on NETC-3301 Archive</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
@@ -10,22 +10,22 @@
 		
 		
 		
-			<lastBuildDate>Sun, 13 Dec 2026 19:23:13 -0600</lastBuildDate>
+			<lastBuildDate>Mon, 14 Dec 2026 00:51:07 -0600</lastBuildDate>
 		
-			<atom:link href="http://localhost:1313/guides/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="https://archive.stserver.org/guides/index.xml" rel="self" type="application/rss+xml" />
 			<item>
-				<title>Intro to SSH</title>
-				<link>http://localhost:1313/guides/intro-to-ssh/</link>
-				<pubDate>Sun, 13 Dec 2026 19:23:13 -0600</pubDate>
-				<guid>http://localhost:1313/guides/intro-to-ssh/</guid>
-				<description>&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Secure Shell (SSH) is a protocol for securely accessing and administering devices over a network. It allows you to interact with the remote host through a terminal, much like if you were connected directly.&lt;/p&gt;&#xA;&lt;p&gt;In this guide, we will go over the basics of establishing an SSH connection including key-based authentication using &lt;code&gt;.pem&lt;/code&gt; files with OpenSSH, and &lt;code&gt;.ppk&lt;/code&gt; files with PuTTY/Pageant.&lt;/p&gt;&#xA;&lt;h2 id=&#34;using-ssh&#34;&gt;Using SSH&lt;/h2&gt;&#xA;&lt;p&gt;Most modern operating systems support OpenSSH, allowing you to establish SSH connections without installing additional software.&lt;/p&gt;</description>
+				<title>I Lost My Key-Pair, Now What?</title>
+				<link>https://archive.stserver.org/guides/i-lost-my-key-pair-now-what/</link>
+				<pubDate>Mon, 14 Dec 2026 00:51:07 -0600</pubDate>
+				<guid>https://archive.stserver.org/guides/i-lost-my-key-pair-now-what/</guid>
+				<description>&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/i-lost-my-key-pair-now-what/#overview&#34;&gt;Overview&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/i-lost-my-key-pair-now-what/#create-a-new-key-pair&#34;&gt;Create a new key pair&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/i-lost-my-key-pair-now-what/#extract-the-public-key&#34;&gt;Extract the public key&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/i-lost-my-key-pair-now-what/#add-the-public-key-to-your-ec2-instance&#34;&gt;Add the public key to your EC2 instance&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/i-lost-my-key-pair-now-what/#test-the-connection&#34;&gt;Test the connection&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Accidentally lost your key pair and can&amp;rsquo;t access your EC2 instance? You came to the right place. As long as you can connect through &lt;strong&gt;EC2 Instance Connect&lt;/strong&gt; in the AWS Console, you can generate a new key pair and replace the old public key on your instance.&lt;/p&gt;</description>
 			</item>
 			<item>
-				<title>Learner Lab Guide</title>
-				<link>http://localhost:1313/guides/learner-lab-guide/</link>
+				<title>Learner Lab Overview</title>
+				<link>https://archive.stserver.org/guides/learner-lab-overview/</link>
 				<pubDate>Fri, 11 Dec 2026 16:30:24 -0600</pubDate>
-				<guid>http://localhost:1313/guides/learner-lab-guide/</guid>
-				<description>&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#overview&#34;&gt;Overview&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#prerequisites&#34;&gt;Prerequisites&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#step-by-step-instructions&#34;&gt;Step-by-step Instructions&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#navigate-to-the-aws-learner-lab&#34;&gt;Navigate to the AWS Learner Lab&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#using-the-aws-learner-lab&#34;&gt;Using the AWS Learner Lab&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#aws-status-button&#34;&gt;AWS Status Button&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#lab-budget-label&#34;&gt;Lab Budget Label&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#session-timer&#34;&gt;Session Timer&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#lab-control-buttons&#34;&gt;Lab Control Buttons&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;http://localhost:1313/guides/learner-lab-guide/#starting-a-lab&#34;&gt;Starting a Lab&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Amazon Web Services (AWS) offers both free and paid services, with costs varying depending on usage. The Learner Lab provides a controlled environment where you can practice creating and configuring AWS services using a limited budget.&lt;/p&gt;&#xA;&lt;h2 id=&#34;prerequisites&#34;&gt;Prerequisites&lt;/h2&gt;&#xA;&lt;p&gt;You will need a valid AWS Academy login. This can be created by responding to the account creation email sent to your student email account.&lt;/p&gt;</description>
+				<guid>https://archive.stserver.org/guides/learner-lab-overview/</guid>
+				<description>&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#overview&#34;&gt;Overview&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#prerequisites&#34;&gt;Prerequisites&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#step-by-step-instructions&#34;&gt;Step-by-step Instructions&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#navigate-to-the-aws-learner-lab&#34;&gt;Navigate to the AWS Learner Lab&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#using-the-aws-learner-lab&#34;&gt;Using the AWS Learner Lab&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#aws-status-button&#34;&gt;AWS Status Button&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#lab-budget-label&#34;&gt;Lab Budget Label&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#session-timer&#34;&gt;Session Timer&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#lab-control-buttons&#34;&gt;Lab Control Buttons&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;https://archive.stserver.org/guides/learner-lab-overview/#starting-a-lab&#34;&gt;Starting a Lab&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Amazon Web Services (AWS) offers both free and paid services, with costs varying depending on usage. The Learner Lab provides a controlled environment where you can practice creating and configuring AWS services using a limited budget.&lt;/p&gt;&#xA;&lt;h2 id=&#34;prerequisites&#34;&gt;Prerequisites&lt;/h2&gt;&#xA;&lt;p&gt;You will need a valid AWS Academy login. This can be created by responding to the account creation email sent to your student email account.&lt;/p&gt;</description>
 			</item>
 	</channel>
 </rss>
