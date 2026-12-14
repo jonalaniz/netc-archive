@@ -1,0 +1,449 @@
+<!doctype html>
+
+
+
+
+
+
+
+<html
+  class="not-ready lg:text-base"
+  style="--bg:#faf8f1"
+  lang="en-us"
+  dir="ltr"
+><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, shrink-to-fit=no"
+  />
+
+  
+  <title>Create an RDS Database - NETC-3301 Archive</title>
+
+  
+  <meta name="theme-color" />
+
+  <meta name="description" content="Contents
+
+Lab Overview
+Step-by-step Instructions
+
+Access the AWS Management Console
+Task 1. Create a VPC
+Task 2. Create an EC2 instance
+Task 3. Download Putty and Pageant
+Task 4. Create Maria DB database instances
+Task 5. Connect the EC2 instance to the database
+Task 6. Create a 2nd Maria DB database instance
+Task 7. Connect the 2nd EC2 instance to the 2nd database
+
+
+Lab Complete
+
+Lab Overview
+Follow these steps to create an Amazon Relational Database Service (Amazon RDS) database (DB) instance that maintains data used by a web application." />
+  <meta name="author" content="NETC-3301 Archive" /><link
+    rel="preload stylesheet"
+    as="style"
+    href="/main.min.0d4b67b40dc4bc1881be7f1baa2f8a4c119701f7943e390e1a8963084b2b742b.css"
+    integrity="sha256-DUtntA3EvBiBvn8bqi&#43;KTBGXAfeUPjkOGoljCEsrdCs="
+    crossorigin="anonymous"
+  />
+
+  
+  <link rel="preload" as="image" href="http://localhost:1313/theme.png" />
+
+  
+
+  
+
+  <script
+    defer
+    src="http://localhost:1313/highlight.min.js"
+    onload="hljs.initHighlightingOnLoad()"
+  ></script>
+
+  
+  <link
+    rel="icon"
+    href="http://localhost:1313/favicon.ico"
+  />
+  <link
+    rel="apple-touch-icon"
+    href="http://localhost:1313/apple-touch-icon.png"
+  />
+
+  <meta name="generator" content="Hugo 0.170.0">
+</head>
+<body
+    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
+  ><header
+  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
+>
+  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
+    <a
+      class="-translate-y-[1px] text-2xl font-medium"
+      href="http://localhost:1313/"
+      >NETC-3301 Archive</a
+    >
+    <div
+      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
+      role="button"
+      aria-label="Dark"
+    ></div>
+  </div>
+
+  <div
+    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
+    role="button"
+    aria-label="Menu"
+  ></div>
+
+  <script>
+    
+    const htmlClass = document.documentElement.classList;
+    setTimeout(() => {
+      htmlClass.remove('not-ready');
+    }, 10);
+
+    
+    const btnMenu = document.querySelector('.btn-menu');
+    btnMenu.addEventListener('click', () => {
+      htmlClass.toggle('open');
+    });
+
+    
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    const lightBg = '#faf8f1'.replace(/"/g, '');
+    const setDark = (isDark) => {
+      metaTheme.setAttribute('content', isDark ? "rgb(0 0 0 / 85%)" : lightBg);
+      htmlClass[isDark ? 'add' : 'remove']('dark');
+      localStorage.setItem('dark', isDark);
+    };
+
+    
+    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+    if (htmlClass.contains('dark')) {
+      setDark(true);
+    } else {
+      const darkVal = localStorage.getItem('dark');
+      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
+    }
+
+    
+    darkScheme.addEventListener('change', (event) => {
+      setDark(event.matches);
+    });
+
+    
+    const btnDark = document.querySelector('.btn-dark');
+    btnDark.addEventListener('click', () => {
+      setDark(localStorage.getItem('dark') !== 'true');
+    });
+  </script>
+
+  <div
+    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
+  ><nav
+      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
+    ><a
+        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
+        href="/guides/"
+        >Guides</a
+      ><a
+        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
+        href="/labs/"
+        >Course Labs</a
+      ></nav>
+  </div>
+</header>
+<main
+      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
+    ><article>
+  <header class="mb-14">
+    <h1 class="my-0! pb-2.5">Create an RDS Database</h1><div class="text-xs antialiased opacity-60"><time>Dec 9, 2026</time></div></header>
+
+  <section><h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#lab-overview">Lab Overview</a></li>
+<li><a href="#step-by-step-instructions">Step-by-step Instructions</a>
+<ul>
+<li><a href="#access-the-aws-management-console">Access the AWS Management Console</a></li>
+<li><a href="#task-1-create-a-vpc">Task 1. Create a VPC</a></li>
+<li><a href="#task-2-create-an-ec2-instance">Task 2. Create an EC2 instance</a></li>
+<li><a href="#task-3-download-putty-and-pageant">Task 3. Download Putty and Pageant</a></li>
+<li><a href="#task-4-create-maria-db-database-instances">Task 4. Create Maria DB database instances</a></li>
+<li><a href="#task-5-connect-the-ec2-instance-to-the-database">Task 5. Connect the EC2 instance to the database</a></li>
+<li><a href="#task-6-create-a-2nd-maria-db-database-instance">Task 6. Create a 2nd Maria DB database instance</a></li>
+<li><a href="#task-7-connect-the-2nd-ec2-instance-to-the-2nd-database">Task 7. Connect the 2nd EC2 instance to the 2nd database</a></li>
+</ul>
+</li>
+<li><a href="#lab-complete">Lab Complete</a></li>
+</ul>
+<h2 id="lab-overview">Lab Overview</h2>
+<p>Follow these steps to create an Amazon Relational Database Service (Amazon RDS) database (DB) instance that maintains data used by a web application.</p>
+<p>Before you start the lab, it is recommended that you review the following flowchart and understand the tasks involved. The lab consists of the following steps:</p>
+<ol>
+<li>Create a VPC</li>
+<li>Create two EC2 instances</li>
+<li>Download PuTTY and Pageant</li>
+<li>Create two MariaDB database instances</li>
+<li>Connect the EC2 instances to the databases</li>
+</ol>
+<p><em>[Figure: AWS VPC architecture flowchart showing VPC 172.16.0.0/16 across Availability Zone A and Availability Zone B with Public Subnets, Private Subnets, EC2 instances, RDS databases, Internet Gateway, NAT gateway, S3 bucket, and DNS Resolution — see original PDF]</em></p>
+<p><em>Note: Please refer to the follow-along video in the module for guidance on creating the lab. In the video, the VPC and EC2 instances have already been created, and it begins directly with database creation. Additionally, PuTTY and Pageant are already installed in the video environment.</em></p>
+<p><em>This is a comprehensive lab that integrates knowledge and skills from earlier labs. If you are ready for the challenge, it is recommended that you complete the lab using the follow-along video only, without relying on the step-by-step instructions below. This approach is designed to help you strengthen your critical thinking and troubleshooting skills.</em></p>
+<p><em>If you are unable to complete the lab successfully after a few attempts, you may then refer back to this document for guidance.</em></p>
+<h2 id="step-by-step-instructions">Step-by-step Instructions</h2>
+<h3 id="access-the-aws-management-console">Access the AWS Management Console</h3>
+<ol>
+<li>To start the lab session, choose <strong>Start Lab</strong> in the upper-right corner of the page.
+<ul>
+<li>The lab session starts.</li>
+<li>A timer displays in the upper-right corner of the page and shows the time remaining in the session.</li>
+</ul>
+</li>
+</ol>
+<p><em>Tip: To refresh the session length at any time, choose <strong>Start Lab</strong> again before the timer reaches 0:00.</em></p>
+<ol start="2">
+<li>Before continuing, wait until the lab environment is ready. The environment is ready when the lab details appear on the right side of the page and the circle icon next to the <strong>AWS</strong> link in the upper-left corner turns green.</li>
+<li>To return to these instructions, choose the <strong>Readme</strong> link in the upper-right corner.</li>
+<li>To connect to the AWS Management Console, choose the <strong>AWS</strong> link in the upper-left corner, above the terminal window.</li>
+</ol>
+<p>A new browser tab opens and connects you to the AWS Management Console.</p>
+<p><em>Tip: If a new browser tab does not open, a banner or icon is usually at the top of your browser with the message that your browser is preventing the site from opening pop-up windows. Choose the banner or icon, and then choose <strong>Allow pop-ups</strong>.</em></p>
+<p><em>Note: You are using the console through the lab environment, so you are not incurring any actual costs. However, in the real world, when using a personal or business account to access the console, users incur charges for use of specific AWS services.</em></p>
+<h3 id="task-1-create-a-vpc">Task 1. Create a VPC</h3>
+<p>This task is a repeat of a previous exercise, <em><strong>Lab: Creating Your First Virtual Private Cloud (VPC)</strong></em>. Please review the PDF lab instructions and watch the follow-along video if you need a refresher on how to create a VPC.</p>
+<p><em>[Image: Canvas Modules screenshot highlighting LAB #2 and Lab-Create a VPC-Step-by-step Instructions.pdf — see original PDF]</em></p>
+<h3 id="task-2-create-an-ec2-instance">Task 2. Create an EC2 instance</h3>
+<p>This task is a repeat of a previous exercise, <em><strong>Lab: Creating your first EC2 Instance (Virtual Server)</strong></em>. Please review the PDF lab instructions and watch the follow-along video if you need a refresher on how to create an EC2.</p>
+<p><em>[Image: Canvas Modules screenshot highlighting LAB #3 and Lab-Launching an EC2 Instance-Step-by-step Instructions.pdf — see original PDF]</em></p>
+<p>Once you create the first EC2 instance (Web Server 1), you may use the same procedure to create the second EC2 instance (Web Server 2). Please note that you will need to choose a different Availability Zone (AZ) and a different subnet. As shown in the diagram below, the two EC2 instances are in different AZs and subnets (red circle and blue circle, respectively); however, both reside in public subnets.</p>
+<p><em>Flow Chart that you will need for this lab:</em></p>
+<p><em>[Figure: Flow Chart highlighting the two EC2 instances in Public Subnet 1 (172.16.1.0/24) in Availability Zone A and Public Subnet 2 (172.16.3.0/24) in Availability Zone B — see original PDF]</em></p>
+<h3 id="task-3-download-putty-and-pageant">Task 3. Download Putty and Pageant</h3>
+<p>Download link from <em><strong>Lab 6: Creating a NAT Gateway for a Private Subnet</strong></em>. You may review Lab 6 for a refresher.</p>
+<ul>
+<li>
+<p><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html">https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html</a></p>
+</li>
+<li>
+<p><strong>putty.exe (the SSH and Telnet client itself)</strong></p>
+<ul>
+<li>64-bit x86: <code>putty.exe</code> (signature)</li>
+</ul>
+</li>
+<li>
+<p><strong>pageant.exe (an SSH authentication agent for PuTTY, PSCP, PSFTP, and Plink)</strong></p>
+<ul>
+<li>64-bit x86: <code>pageant.exe</code> (signature)</li>
+</ul>
+</li>
+</ul>
+<p>Here’s what the Putty and Pageant Icons look like on the taskbar</p>
+<p><em>[Image: PuTTY and Pageant taskbar icons — see original PDF]</em></p>
+<h3 id="task-4-create-maria-db-database-instances">Task 4. Create Maria DB database instances</h3>
+<ol>
+<li>Choose the <strong>Services</strong> menu, locate the <strong>Database</strong> category, and then choose <strong>RDS</strong>.</li>
+<li>Choose <strong>Subnet Groups</strong> from the left navigation panel, click <strong>Create DB Subnet Group</strong>.</li>
+<li>Enter name: <strong>Our-Database-Subnet-Group</strong></li>
+<li>Enter description: <strong>Our-Database-Subnet-Group</strong></li>
+<li>For the VPC: select <strong>lab-vpc-vpc</strong></li>
+<li>Add subnets: select <strong>us-east-1a and us-east-1b</strong></li>
+<li>Subnets: select <strong>172.16.2.0/24 and 172.16.4.0/24</strong> notice that the DB instances reside in the Private Subnets.</li>
+<li><strong>Create database</strong>.</li>
+<li>Choose <strong>Databases</strong> from the left navigation panel, click <strong>Create</strong></li>
+<li>In the <strong>Choose a database creation method</strong> section, choose <strong>Standard</strong>.</li>
+<li>In the <strong>Configuration</strong> section, configure:
+<ul>
+<li>For <strong>Engine type</strong>, choose <strong>MariaDB</strong>.</li>
+<li>For <strong>Engine Version</strong>, choose <strong>Default</strong>.</li>
+<li>For <strong>Templates</strong>, choose <strong>Free tier</strong>.</li>
+<li><strong>Settings:</strong>
+<ul>
+<li><strong>DB Instance:</strong> name: <strong>MyDatabase</strong></li>
+<li><strong>Username:</strong> <strong>admin</strong></li>
+<li><strong>Credential:</strong> <strong>Self-managed</strong></li>
+<li><strong>Master Password:</strong> <strong>9876543210</strong></li>
+<li><strong>Confirm Password:</strong> <strong>9876543210</strong></li>
+<li><strong>Instance Configuration:</strong> <strong>Burstable classes, db.t3, micro</strong></li>
+</ul>
+</li>
+<li><strong>VPC:</strong> not the default one, choose <strong>lab-vpc-vpc</strong></li>
+<li><strong>DB Subnet Group:</strong> <strong>Our-Database-Subnet-Group</strong></li>
+<li><strong>Public access:</strong> <strong>No</strong></li>
+<li><strong>VPC Security Group:</strong> <strong>Create New</strong>
+<ul>
+<li>New name: <strong>Database Security Group</strong>, delete <strong>Default</strong></li>
+<li><strong>AZ:</strong> <strong>us-east-1a</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Choose <strong>Create database</strong>.</li>
+</ol>
+<p>Your new database displays in the list of databases. The status is <em>Creating</em>. It may take a few minutes to change the status to <em>Available</em>.</p>
+<h3 id="task-5-connect-the-ec2-instance-to-the-database">Task 5. Connect the EC2 instance to the database</h3>
+<ol>
+<li>Choose the <strong>Services</strong> menu, choose <strong>EC2</strong>.</li>
+<li>Choose <strong>Security Group</strong> from the left navigation panel.</li>
+<li>Click “<strong>Webserver Security Group</strong>” with a checkmark.
+<ul>
+<li>Edit Inbound Rule.
+<ul>
+<li>Keep HTTP 0.0.0.0/0</li>
+<li>Add Rule: select <strong>HTTPS</strong> &amp; and select <strong>0.0.0.0/0 (Anywhere VP4)</strong></li>
+<li>Add Rule: select <strong>SSH</strong> &amp; select <strong>0.0.0.0/0 (Anywhere VP4)</strong></li>
+<li><strong>Save rules</strong>.</li>
+</ul>
+</li>
+<li>Edit Outbound Rules: keep the default: All Traffic 0.0.0.0/0</li>
+</ul>
+</li>
+<li>Click “<strong>Database Security Group</strong>” with a checkmark.
+<ul>
+<li>Edit Outbound Rule.
+<ul>
+<li><strong>All Traffic &amp; Custom</strong> and enter <strong>172.16.0.0/16</strong></li>
+<li><strong>Save rules</strong>.</li>
+</ul>
+</li>
+<li>Edit Inbound Rules:
+<ul>
+<li><strong>MYSQL/Aurora &amp; Custom</strong> and enter <strong>172.16.0.0/16</strong></li>
+<li><strong>Save rules</strong>.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Choose the <strong>Services</strong> menu, locate the <strong>Database</strong> category, and then choose <strong>RDS</strong>.
+<ul>
+<li>Choose <strong>MyDatabase</strong></li>
+<li>Check “<strong>Connectivity &amp; Security</strong>”.</li>
+<li>Check the “<strong>DB EndPoint</strong>”. Copy it to a Notepad or have the page open for later use.</li>
+</ul>
+</li>
+<li>Choose the <strong>Services</strong> menu, choose <strong>EC2</strong>. You should have 2 instances running.</li>
+<li>Choose <strong>Web Server 1</strong>
+<ul>
+<li>Click <strong>Connect</strong></li>
+<li>Leave all parameters as default, and click <strong>Connect</strong></li>
+</ul>
+</li>
+<li>With the pop-up window open, you should see Amazon Linux 2023:
+<ul>
+<li>Type: <code>sudo dnf update -y</code></li>
+<li>Type: <code>sudo dnf install mariadb105</code></li>
+<li>Type: <code>mysql -h [your DB Endpoint] -P 3306 -u -admin -p</code></li>
+</ul>
+</li>
+<li>Click <strong>Enter</strong> key</li>
+<li>Enter your password: <strong>987654321</strong></li>
+<li>Take a screenshot if you wish to show a successful running of the program.</li>
+<li>Type: <code>exit</code></li>
+<li>Type: <code>exit</code> you may close the window.</li>
+</ol>
+<h3 id="task-6-create-a-2nd-maria-db-database-instance">Task 6. Create a 2nd Maria DB database instance</h3>
+<ol>
+<li>Choose the <strong>Services</strong> menu, locate the <strong>Database</strong> category, and then choose <strong>RDS</strong>.</li>
+<li>Choose <strong>Databases</strong> from the left navigation panel, click <strong>Create</strong></li>
+<li>In the <strong>Choose a database creation method</strong> section, choose <strong>Standard</strong>.</li>
+<li>In the <strong>Configuration</strong> section, configure:
+<ul>
+<li>For <strong>Engine type</strong>, choose <strong>MariaDB</strong>.</li>
+<li>For <strong>Engine Version</strong>, choose <strong>Default</strong>.</li>
+<li>For <strong>Templates</strong>, choose <strong>Free tier</strong>.</li>
+<li><strong>Settings:</strong>
+<ul>
+<li><strong>DB Instance:</strong> name: <strong>MyDatabase2</strong></li>
+<li><strong>Credential:</strong> <strong>Self-managed</strong></li>
+<li><strong>Master Password:</strong> <strong>9876543210</strong></li>
+<li><strong>Confirm Password:</strong> <strong>9876543210</strong></li>
+<li><strong>Instance Configuration:</strong> <strong>Burstable classes, db.t3, micro</strong></li>
+</ul>
+</li>
+<li><strong>VPC:</strong> not the default one, choose <strong>lab-vpc-vpc</strong></li>
+<li><strong>DB Subnet Group:</strong> <strong>Our-Database-Subnet-Group</strong></li>
+<li><strong>Public access:</strong> <strong>No</strong></li>
+<li><strong>VPC Security Group:</strong> <strong>Create New</strong>
+<ul>
+<li>New name: <strong>Database Security Group</strong>, delete <strong>Default</strong></li>
+<li><strong>AZ:</strong> <strong>us-east-1b</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Choose <strong>Create database</strong>.</li>
+</ol>
+<p>Your new database displays in the list of databases. The status is <em>Creating</em>. It may take a few minutes to change the status to <em>Available</em>.</p>
+<h3 id="task-7-connect-the-2nd-ec2-instance-to-the-2nd-database">Task 7. Connect the 2nd EC2 instance to the 2nd database</h3>
+<ol>
+<li>Choose the <strong>Services</strong> menu, locate the <strong>Database</strong> category, and then choose <strong>RDS</strong>.
+<ul>
+<li>Choose <strong>MyDatabase2</strong></li>
+<li>Check the “<strong>DB EndPoint</strong>”. Copy it to a Notepad or have the page open for later use.</li>
+</ul>
+</li>
+<li>Choose the <strong>Services</strong> menu, choose <strong>EC2</strong>. You should have 2 instances running.</li>
+<li>Choose <strong>Web Server 2</strong>
+<ul>
+<li>Click <strong>Connect</strong></li>
+<li>Username: delete Root and choose <strong>ec2-user</strong>, and click <strong>Connect</strong></li>
+</ul>
+</li>
+<li>With the pop-up window open, you should see Amazon Linux 2023:
+<ul>
+<li>Type: <code>sudo dnf update -y</code></li>
+<li>Type: <code>sudo dnf install mariadb105</code></li>
+<li>Type <strong>Y</strong> and hit the <strong>Enter</strong> key</li>
+<li>Type: <code>mysql -h [your DB Endpoint] -P 3306 -u -admin -p</code></li>
+</ul>
+</li>
+<li>Click <strong>Enter</strong> key</li>
+<li>Enter your password: <strong>987654321</strong></li>
+<li>Take a screenshot if you wish to show a successful running of the program.</li>
+<li>Type: <code>exit</code></li>
+<li>Type: <code>exit</code> you may close the window.</li>
+</ol>
+<h2 id="lab-complete">Lab Complete</h2>
+<p>Congratulations! You have completed the lab.</p>
+<ol>
+<li>Log out of the AWS Management Console.
+<ul>
+<li>In the upper-right corner of the page, choose your user name. Your user name begins with <strong>voclabs/user</strong>.</li>
+<li>Choose <strong>Sign Out</strong>.</li>
+</ul>
+</li>
+<li>Choose <strong>End Lab</strong> at the top of this page, and then select <strong>Yes</strong> to confirm that you want to end the lab.</li>
+</ol>
+</section>
+
+  <nav
+    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
+  ><a class="ltr:pr-3 rtl:pl-3" href="http://localhost:1313/labs/create-an-elastic-block-store/"
+      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>Create an Elastic Block Store</span></a
+    ><a
+      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
+      href="http://localhost:1313/labs/create-a-nat-gateway/"
+      ><span>Create a NAT Gateway</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
+    ></nav></article></main><footer
+  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
+>
+  <div class="mr-auto">&copy;2026
+    <a class="link" href="http://localhost:1313/">NETC-3301 Archive</a></div>
+  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
+    >powered by hugo️️</a
+  >️
+  <a
+    class="link"
+    href="https://github.com/nanxiaobei/hugo-paper"
+    rel="noopener"
+    target="_blank"
+    >hugo-paper</a
+  >
+</footer>
+</body>
+</html>

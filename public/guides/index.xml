@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
 		<title>Guides on NETC-3301 Archive</title>
-		<link>https://archive.stserver.org/guides/</link>
+		<link>http://localhost:1313/guides/</link>
 		<description>Recent content in Guides on NETC-3301 Archive</description>
 		<generator>Hugo</generator>
 		<language>en-us</language>
@@ -10,14 +10,21 @@
 		
 		
 		
-			<lastBuildDate>Fri, 11 Dec 2026 16:30:24 -0600</lastBuildDate>
+			<lastBuildDate>Sun, 13 Dec 2026 19:23:13 -0600</lastBuildDate>
 		
-			<atom:link href="https://archive.stserver.org/guides/index.xml" rel="self" type="application/rss+xml" />
+			<atom:link href="http://localhost:1313/guides/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Intro to SSH</title>
+				<link>http://localhost:1313/guides/intro-to-ssh/</link>
+				<pubDate>Sun, 13 Dec 2026 19:23:13 -0600</pubDate>
+				<guid>http://localhost:1313/guides/intro-to-ssh/</guid>
+				<description>&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Secure Shell (SSH) is a protocol for securely accessing and administering devices over a network. It allows you to interact with the remote host through a terminal, much like if you were connected directly.&lt;/p&gt;&#xA;&lt;p&gt;In this guide, we will go over the basics of establishing an SSH connection including key-based authentication using &lt;code&gt;.pem&lt;/code&gt; files with OpenSSH, and &lt;code&gt;.ppk&lt;/code&gt; files with PuTTY/Pageant.&lt;/p&gt;&#xA;&lt;h2 id=&#34;using-ssh&#34;&gt;Using SSH&lt;/h2&gt;&#xA;&lt;p&gt;Most modern operating systems support OpenSSH, allowing you to establish SSH connections without installing additional software.&lt;/p&gt;</description>
+			</item>
 			<item>
 				<title>Learner Lab Guide</title>
-				<link>https://archive.stserver.org/guides/learner-lab-guide/</link>
+				<link>http://localhost:1313/guides/learner-lab-guide/</link>
 				<pubDate>Fri, 11 Dec 2026 16:30:24 -0600</pubDate>
-				<guid>https://archive.stserver.org/guides/learner-lab-guide/</guid>
+				<guid>http://localhost:1313/guides/learner-lab-guide/</guid>
 				<description>&lt;h2 id=&#34;contents&#34;&gt;Contents&lt;/h2&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#overview&#34;&gt;Overview&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#prerequisites&#34;&gt;Prerequisites&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#step-by-step-instructions&#34;&gt;Step-by-step Instructions&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#navigate-to-the-aws-learner-lab&#34;&gt;Navigate to the AWS Learner Lab&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#using-the-aws-learner-lab&#34;&gt;Using the AWS Learner Lab&lt;/a&gt;&#xA;&lt;ul&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#aws-status-button&#34;&gt;AWS Status Button&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#lab-budget-label&#34;&gt;Lab Budget Label&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#session-timer&#34;&gt;Session Timer&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#lab-control-buttons&#34;&gt;Lab Control Buttons&lt;/a&gt;&lt;/li&gt;&#xA;&lt;li&gt;&lt;a href=&#34;#starting-a-lab&#34;&gt;Starting a Lab&lt;/a&gt;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;/li&gt;&#xA;&lt;/ul&gt;&#xA;&lt;h2 id=&#34;overview&#34;&gt;Overview&lt;/h2&gt;&#xA;&lt;p&gt;Amazon Web Services (AWS) offers both free and paid services, with costs varying depending on usage. The Learner Lab provides a controlled environment where you can practice creating and configuring AWS services using a limited budget.&lt;/p&gt;&#xA;&lt;h2 id=&#34;prerequisites&#34;&gt;Prerequisites&lt;/h2&gt;&#xA;&lt;p&gt;You will need a valid AWS Academy login. This can be created by responding to the account creation email sent to your student email account.&lt;/p&gt;</description>
 			</item>
 	</channel>
