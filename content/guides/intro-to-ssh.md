@@ -43,6 +43,9 @@ The basic syntax for using SSH is as follows:
 ssh user@address
 ```
 
-
+```
+chmod 600 /path/to/your/key
+ssh-add /path/to/your/key
+```
 
 ### PuTTY (Windows)
