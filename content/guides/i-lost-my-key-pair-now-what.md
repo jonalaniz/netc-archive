@@ -72,6 +72,6 @@ You should now see the previous public key starting with `ssh-rsa`. Use the foll
 
 You should now be able to connect to the EC2 instance from your computer using the following:
 
-```
+```bash
 ssh ec2-user@<public-ip-address>
 ```
