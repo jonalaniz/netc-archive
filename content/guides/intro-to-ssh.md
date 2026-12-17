@@ -43,6 +43,10 @@ The basic syntax for using SSH is as follows:
 ssh user@address
 ```
 
+#### Adding your key-pair
+
+
+
 ```
 chmod 600 /path/to/your/key
 ssh-add /path/to/your/key
